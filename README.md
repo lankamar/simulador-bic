@@ -9,9 +9,24 @@
 ## 🎯 Objetivo
 
 Herramienta de bolsillo que permite a enfermeros/as:
-1. **Identificar** el modelo de bomba mediante una foto (IA)
+1. **Identificar** el modelo de bomba (hoy, eligiéndolo de una lista; la identificación por foto con IA está planificada)
 2. **Simular** la interfaz operativa para practicar sin riesgo
-3. **Resolver** fallas mediante guías rápidas y videos
+3. **Resolver** fallas con un buscador de alarmas (los videos están planificados)
+
+## Estado real (diciembre de 2026)
+
+| Pieza | Estado |
+|---|---|
+| Base de datos `pumps_db.json` | 7 bombas IV y 101 alarmas, con validador |
+| Fichas técnicas `data/bombas_especificaciones.json` | 10 bombas (7 IV, Plum 360 y 2 enterales); se usan para el PDF de referencia |
+| Dashboard de administración (Streamlit) | Funciona: búsqueda de alarmas, estadísticas, exportación y gestión de usuarios |
+| App Flutter | Estructurada, pero **nunca se compiló ni se probó** en un dispositivo: falló la instalación del SDK de Flutter |
+| Botoneras simuladas | Sigma Spectrum, Infusomat Space y MI-20; las otras 4 bombas usan una botonera genérica |
+| Identificación por foto (IA) | No implementada: la pantalla «escanear» simula la espera y siempre devuelve la misma bomba |
+| Videos | No cargados (`data/content_manifest.json` está vacío) |
+| Cálculos de dosis o goteo | No existen: la app solo ajusta el flujo y el volumen a mano |
+
+**Importante:** es una herramienta de práctica. No reemplaza el manual del fabricante ni los protocolos del servicio.
 
 ## 📱 Bombas Soportadas (MVP)
 
@@ -24,7 +39,7 @@ Herramienta de bolsillo que permite a enfermeros/as:
 ## 🛠️ Stack Tecnológico
 
 - **Frontend:** Flutter (Dart)
-- **Backend:** Python (FastAPI)
+- **Backend:** scripts de Python (validación de datos y generación de PDF)
 - **Dashboard:** Streamlit
 - **Data:** JSON local (Offline-First)
 
@@ -88,7 +103,7 @@ Recomendación: para usuarios en celular compartí el link con `?mobile=true`.
 ### Documentación Técnica
 
 - Guía de integración: [`docs/ALARM_CODES_INTEGRATION.md`](docs/ALARM_CODES_INTEGRATION.md)
-- Total de códigos: **116+ alarmas** (7 bombas IV + 3 bombasenterales)
+- En la app: **101 alarmas de 7 bombas IV**. Las alarmas de Plum 360 y de las bombas enterales están en `data/`, todavía sin integrar a la app.
 
 
 
@@ -99,3 +114,7 @@ Propietario: **Marcelo Lancry (Lankamar)** - Todos los derechos reservados.
 ---
 
 *Desarrollado en Argentina 🇦🇷 para enfermería argentina.*
+
+---
+
+*Investigación de Marcelo, basada en evidencia y a la espera de la revisión de sus pares.*

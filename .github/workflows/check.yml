@@ -1,0 +1,21 @@
+name: Validación de datos
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compilar los scripts
+        run: python -m py_compile backend/*.py scripts/*.py backend/data_validation/*.py
+      - name: Validar la base de alarmas
+        run: cd backend/data_validation && python validate_pumps_db.py
+      - name: Validar las fichas técnicas
+        run: python scripts/validate_bombas.py
+      - name: Todos los JSON de data/ son válidos
+        run: python -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('data/*.json')+glob.glob('assets/data/*.json')]; print('ok')"

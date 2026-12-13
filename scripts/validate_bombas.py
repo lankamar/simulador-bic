@@ -14,8 +14,8 @@ def main():
     if not isinstance(data, list):
         raise ValueError("El JSON debe ser una lista de bombas.")
 
-    if len(data) != 7:
-        raise ValueError(f"Esperaba 7 bombas pero encontré {len(data)}.")
+    if len(data) < 7:
+        raise ValueError(f"Esperaba al menos 7 bombas pero encontré {len(data)}.")
 
     required_root_keys = ["id", "name", "manufacturer", "category", "specs", "views", "buttons", "operations"]
     required_specs = ["dimensions", "weight", "battery_type", "display"]
@@ -35,7 +35,7 @@ def main():
             if not isinstance(op["steps"], list) or not all(isinstance(step, str) for step in op["steps"]):
                 raise ValueError(f"Los pasos de {op['name']} en {bomba['name']} deben ser una lista de cadenas.")
 
-    print("✅ JSON válido: 7 bombas completas y con todas las claves obligatorias.")
+    print(f"✅ JSON válido: {len(data)} bombas completas y con todas las claves obligatorias.")
 
 
 if __name__ == "__main__":

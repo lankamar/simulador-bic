@@ -212,7 +212,7 @@
       "dimensions": "41 x 28 x 16 cm",
       "weight": "4.5 kg",
       "battery_type": "Ion de litio inteligente",
-      "display": "Pantalla TFT con controles touch",
+      "display": "Pantalla TFT con controles touch"
     },
     "views": {
       "frontal": {
@@ -473,7 +473,8 @@
         "video_url": "https://placeholder.com/video/agilia-bolus",
         "difficulty": "intermediate"
       }
-    ],
+    ]
+  },
   {
     "id": "icu_medical_plum360",
     "name": "ICU Medical Plum 360",
@@ -683,6 +684,5 @@
         "difficulty": "basic"
       }
     ]
-  }
   }
 ]

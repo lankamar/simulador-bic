@@ -22,13 +22,4 @@ flutter:
   
   assets:
     - assets/data/pumps_db.json
-    - assets/images/
-    - assets/images/logos/
-    - assets/images/pumps/
 
-  fonts:
-    - family: RobotoMono
-      fonts:
-        - asset: fonts/RobotoMono-Regular.ttf
-        - asset: fonts/RobotoMono-Bold.ttf
-          weight: 700
